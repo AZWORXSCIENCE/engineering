@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.2.0",
+  "id": "engineering.fundamentals.dynamics",
+  "title": "Dynamics",
+  "domain": "engineering",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "physics.mechanics.newtons-second-law",
+    "physics.mechanics.energy-conservation"
+  ],
+  "learning_objectives": [
+    "Distinguish kinematics (geometry of motion) from kinetics (force-mass-acceleration, momentum, and energy relations).",
+    "Derive and apply constant-acceleration 1D and 2D particle kinematic relations and fixed-axis angular kinematic equations.",
+    "Apply Newton's second law, linear impulse-momentum, mechanical work, and conservation of mechanical energy under explicitly stated validity conditions.",
+    "Analyze the limits of classical Newtonian mechanics and quantify first-order explicit Euler numerical discretization error."
+  ],
+  "assumptions": [
+    "Objects are modeled as classical point particles of constant mass or rigid bodies rotating about a fixed axis.",
+    "Motion is measured relative to an inertial reference frame at speeds much smaller than the speed of light (v << c) and at macroscopic scales where quantum effects are negligible.",
+    "Conservation of linear momentum requires zero net external impulse; conservation of mechanical energy requires zero non-conservative work.",
+    "Aerodynamic drag, rolling resistance, and spatial gravity variations are neglected unless explicitly modeled."
+  ],
+  "equations": [
+    {
+      "latex": "v(t) = v_0 + a t, \\quad x(t) = x_0 + v_0 t + \\frac{1}{2} a t^2, \\quad v^2 = v_0^2 + 2 a (x - x_0)",
+      "symbols": [
+        {
+          "symbol": "x(t), x_0",
+          "meaning": "Position at time t and initial position",
+          "unit": "m"
+        },
+        {
+          "symbol": "v(t), v_0",
+          "meaning": "Velocity at time t and initial velocity",
+          "unit": "m/s"
+        },
+        {
+          "symbol": "a",
+          "meaning": "Constant linear acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "symbol": "t",
+          "meaning": "Elapsed time",
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "latex": "\\sum \\mathbf{F} = m \\mathbf{a} = \\frac{d\\mathbf{p}}{dt}",
+      "symbols": [
+        {
+          "symbol": "\\sum \\mathbf{F}",
+          "meaning": "Net external force vector",
+          "unit": "N"
+        },
+        {
+          "symbol": "m",
+          "meaning": "Constant particle mass",
+          "unit": "kg"
+        },
+        {
+          "symbol": "\\mathbf{a}",
+          "meaning": "Acceleration vector in an inertial frame",
+          "unit": "m/s^2"
+        },
+        {
+          "symbol": "\\mathbf{p}",
+          "meaning": "Linear momentum vector (m v)",
+          "unit": "kg*m/s"
+        }
+      ]
+    },
+    {
+      "latex": "\\mathbf{J} = \\int_{t_1}^{t_2} \\mathbf{F}(t)\\,dt = \\mathbf{p}_2 - \\mathbf{p}_1",
+      "symbols": [
+        {
+          "symbol": "\\mathbf{J}",
+          "meaning": "Linear impulse vector",
+          "unit": "N*s"
+        },
+        {
+          "symbol": "\\mathbf{F}(t)",
+          "meaning": "Net external force as a function of time",
+          "unit": "N"
+        },
+        {
+          "symbol": "\\mathbf{p}_1, \\mathbf{p}_2",
+          "meaning": "Initial and final linear momentum vectors",
+          "unit": "kg*m/s"
+        }
+      ]
+    },
+    {
+      "latex": "W_{1\\to 2} = \\int_{\\mathbf{r}_1}^{\\mathbf{r}_2} \\mathbf{F}\\cdot d\\mathbf{r} = \\Delta K, \\quad K = \\frac{1}{2} m v^2, \\quad U_g = m g h",
+      "symbols": [
+        {
+          "symbol": "W_{1\\to 2}",
+          "meaning": "Net mechanical work done on the particle",
+          "unit": "J"
+        },
+        {
+          "symbol": "K",
+          "meaning": "Translational kinetic energy",
+          "unit": "J"
+        },
+        {
+          "symbol": "U_g",
+          "meaning": "Uniform-field gravitational potential energy",
+          "unit": "J"
+        },
+        {
+          "symbol": "g",
+          "meaning": "Uniform gravitational acceleration magnitude",
+          "unit": "m/s^2"
+        },
+        {
+          "symbol": "h",
+          "meaning": "Elevation relative to chosen datum",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "\\omega(t) = \\omega_0 + \\alpha t, \\quad \\theta(t) = \\theta_0 + \\omega_0 t + \\frac{1}{2} \\alpha t^2",
+      "symbols": [
+        {
+          "symbol": "\\theta(t), \\theta_0",
+          "meaning": "Angular position and initial angle (CCW positive)",
+          "unit": "rad"
+        },
+        {
+          "symbol": "\\omega(t), \\omega_0",
+          "meaning": "Angular velocity and initial angular velocity",
+          "unit": "rad/s"
+        },
+        {
+          "symbol": "\\alpha",
+          "meaning": "Constant angular acceleration",
+          "unit": "rad/s^2"
+        },
+        {
+          "symbol": "t",
+          "meaning": "Elapsed time",
+          "unit": "s"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026si",
+    "mohr2025codata2022",
+    "hibbeler2016dynamics",
+    "beer2018vector",
+    "kleppner2014mechanics",
+    "mitocw2003sc",
+    "openstax2016vol1"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-generated educational research draft pending independent human scientific review and formal rights clearance.",
+      "Idealized classroom particle and fixed-axis kinematics/kinetics only; excludes vehicle dynamics, ballistics, rotating-frame Coriolis/machinery design, and safety-critical motion control."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

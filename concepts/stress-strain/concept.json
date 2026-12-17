@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.2.0",
+  "id": "engineering.fundamentals.stress-strain",
+  "title": "Stress and Strain",
+  "domain": "engineering",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "engineering.fundamentals.statics",
+    "physics.measurement.si-units"
+  ],
+  "learning_objectives": [
+    "Explain the continuum idealization and define average engineering normal stress, shear stress, normal strain, and small-angle shear strain in SI units.",
+    "Apply uniaxial Hooke's law, axial elongation, Poisson's lateral-strain relation, and the isotropic shear-modulus identity using hypothetical classroom parameters.",
+    "Distinguish empirical linear-elastic constitutive approximations from universal conservation laws.",
+    "Describe elastic versus conceptual plastic, yield, and failure behavior, material variability, and why mathematical stress differs from real structural safety."
+  ],
+  "assumptions": [
+    "Matter is modeled as a continuous, homogeneous, isotropic solid at length scales much larger than atomic spacing or microstructural grain size.",
+    "Deformations are infinitesimal (|epsilon| << 1, |gamma| << 1) so engineering stress and strain approximate true stress and strain.",
+    "Hooke's law (sigma = E * epsilon) is an empirical linear constitutive approximation valid only below the proportional limit under isothermal, quasi-static loading.",
+    "Axial stress is assumed uniformly distributed over a prismatic cross section away from localized stress concentrations."
+  ],
+  "equations": [
+    {
+      "latex": "\\sigma = \\frac{F}{A}, \\quad \\varepsilon = \\frac{\\Delta L}{L_0}",
+      "symbols": [
+        {
+          "symbol": "\\sigma",
+          "meaning": "Average engineering normal stress (+ tension, - compression)",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "F",
+          "meaning": "Centroidal axial internal force",
+          "unit": "N"
+        },
+        {
+          "symbol": "A",
+          "meaning": "Original cross-sectional area",
+          "unit": "m^2"
+        },
+        {
+          "symbol": "\\varepsilon",
+          "meaning": "Engineering normal strain",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\Delta L",
+          "meaning": "Axial change in length",
+          "unit": "m"
+        },
+        {
+          "symbol": "L_0",
+          "meaning": "Original undeformed length",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "\\tau = \\frac{V}{A_s}, \\quad \\gamma \\approx \\frac{\\delta_s}{h}",
+      "symbols": [
+        {
+          "symbol": "\\tau",
+          "meaning": "Average direct shear stress",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "V",
+          "meaning": "Tangential shear force",
+          "unit": "N"
+        },
+        {
+          "symbol": "A_s",
+          "meaning": "Shear-resisting cross-sectional area",
+          "unit": "m^2"
+        },
+        {
+          "symbol": "\\gamma",
+          "meaning": "Small-angle engineering shear strain",
+          "unit": "rad (dimensionless)"
+        },
+        {
+          "symbol": "\\delta_s",
+          "meaning": "Relative lateral shear displacement",
+          "unit": "m"
+        },
+        {
+          "symbol": "h",
+          "meaning": "Perpendicular height across sheared layer",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "\\sigma = E \\varepsilon, \\quad \\Delta L = \\frac{F L_0}{A E}",
+      "symbols": [
+        {
+          "symbol": "E",
+          "meaning": "Young's modulus (modulus of elasticity)",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "Uniaxial linear-elastic normal stress",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "\\varepsilon",
+          "meaning": "Uniaxial engineering normal strain",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\Delta L",
+          "meaning": "Idealized linear-elastic axial elongation",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "\\varepsilon_{\\text{lat}} = -\\nu \\varepsilon_{\\text{axial}}, \\quad G = \\frac{E}{2(1 + \\nu)}",
+      "symbols": [
+        {
+          "symbol": "\\varepsilon_{\\text{lat}}",
+          "meaning": "Lateral normal strain under uniaxial stress",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\varepsilon_{\\text{axial}}",
+          "meaning": "Longitudinal normal strain",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\nu",
+          "meaning": "Poisson's ratio (-1 < nu < 0.5 for isotropic stability)",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "G",
+          "meaning": "Isotropic shear modulus",
+          "unit": "Pa"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026si",
+    "newell2019nist330",
+    "thompson2008nist811",
+    "goodno2018mechanics",
+    "beer2020materials",
+    "mitocw2001",
+    "openstax2016vol1"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-generated educational research draft pending independent human scientific review and formal rights clearance.",
+      "Hypothetical classroom constitutive models only; excludes structural component sizing, allowable load calculation, fracture mechanics, fatigue, creep, buckling, and safety certification."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

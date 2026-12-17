@@ -1,0 +1,415 @@
+{
+  "schema_context": "AZWORXSCIENCE Mission 08 Engineering Source Registry",
+  "domain": "engineering",
+  "version": "0.1.0",
+  "generated_date": "2026-12-17",
+  "total_sources": 24,
+  "rights_clearance_status": "pending_formal_human_review",
+  "sources": [
+    {
+      "citation_key": "bipm2026si",
+      "title": "Le Systeme international d'unites / The International System of Units (SI)",
+      "authors_or_institution": "Bureau International des Poids et Mesures (BIPM)",
+      "publication_details": "9th edition, Version 4.01 (originally May 2019; revised June 2026), ISBN 978-92-822-2272-0",
+      "doi_or_url": "https://doi.org/10.59161/AUEZ1291",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.statics",
+        "engineering.fundamentals.dynamics",
+        "engineering.fundamentals.stress-strain",
+        "engineering.fundamentals.thermodynamics",
+        "engineering.fundamentals.system-modeling",
+        "engineering.fundamentals.optimization"
+      ],
+      "source_to_claim_relationships": [
+        "Coherent SI base and derived units (N, Pa, J, W, rad, K)",
+        "Exact Celsius-kelvin relation t/degC = T/K - 273.15 (Sec. 2.3.1)",
+        "Quantities with the unit one / dimensionless ratios (Sec. 5.4.7)"
+      ],
+      "accessibility": "Open access online PDF and web landing page at https://www.bipm.org/en/si-brochure-9",
+      "known_rights_information": "Creative Commons Attribution 4.0 International (CC BY 4.0) stated on BIPM landing page",
+      "unresolved_rights_status": "Bibliographic citation and factual standards only; formal repository-level rights audit deferred"
+    },
+    {
+      "citation_key": "newell2019nist330",
+      "title": "The International System of Units (SI): 2019 Edition",
+      "authors_or_institution": "David B. Newell and Eite Tiesinga (eds.), National Institute of Standards and Technology (NIST)",
+      "publication_details": "NIST Special Publication 330, Gaithersburg, MD, August 2019, 122 pp.",
+      "doi_or_url": "https://doi.org/10.6028/NIST.SP.330-2019",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.statics",
+        "engineering.fundamentals.stress-strain",
+        "engineering.fundamentals.thermodynamics"
+      ],
+      "source_to_claim_relationships": [
+        "Table 4 (p. 15) 22 SI coherent derived units with special names (newton, pascal, joule, radian, degree Celsius)",
+        "Section 5.4.7 (p. 33) pure-number dimensionless quantities"
+      ],
+      "accessibility": "Freely available U.S. government PDF at https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.330-2019.pdf",
+      "known_rights_information": "U.S. NIST publication incorporating BIPM English text with BIPM copyright notice",
+      "unresolved_rights_status": "Cited bibliographically for unit definitions only; formal rights verification deferred"
+    },
+    {
+      "citation_key": "thompson2008nist811",
+      "title": "Guide for the Use of the International System of Units (SI): 2008 Edition",
+      "authors_or_institution": "Ambler Thompson and Barry N. Taylor, National Institute of Standards and Technology (NIST)",
+      "publication_details": "NIST Special Publication 811, Gaithersburg, MD, 2008 (2nd printing Nov 2008), 85 pp.",
+      "doi_or_url": "https://www.nist.gov/pml/special-publication-811",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.statics",
+        "engineering.fundamentals.stress-strain",
+        "engineering.fundamentals.system-modeling"
+      ],
+      "source_to_claim_relationships": [
+        "Chapters 4-7 SI unit classes, prefixes, and rules and style conventions for printing units and expressing values of quantities"
+      ],
+      "accessibility": "Freely available HTML and PDF on NIST Physical Measurement Laboratory website",
+      "known_rights_information": "U.S. federal government work (NIST); note SP 811 predates 2019 SI redefinition so used for style/formatting alongside BIPM 2026",
+      "unresolved_rights_status": "Cited bibliographically; formal clearance deferred"
+    },
+    {
+      "citation_key": "mohr2025codata2022",
+      "title": "CODATA Recommended Values of the Fundamental Physical Constants: 2022",
+      "authors_or_institution": "Peter J. Mohr, David B. Newell, Barry N. Taylor, and Eite Tiesinga (CODATA / NIST)",
+      "publication_details": "Journal of Physical and Chemical Reference Data, Vol. 54, No. 3, Article 033105, 2025 (also Rev. Mod. Phys. 97, 025002, 2025)",
+      "doi_or_url": "https://doi.org/10.1063/5.0279860",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.dynamics",
+        "engineering.fundamentals.thermodynamics"
+      ],
+      "source_to_claim_relationships": [
+        "Exact conventional standard acceleration of gravity g_n = 9.80665 m/s^2",
+        "Exact molar gas constant R = N_A * k = 8.31446261815324 J/(mol*K) (concisely 8.314 462 618... J mol^-1 K^-1)"
+      ],
+      "accessibility": "Public NIST CODATA constants portal (https://physics.nist.gov/cgi-bin/cuu/Value?r) and JPCRD / Rev. Mod. Phys.",
+      "known_rights_information": "U.S. Secretary of Commerce copyright notice on article; numerical physical constants are uncopyrightable facts",
+      "unresolved_rights_status": "Only exact constant values and bibliographic metadata used; formal rights check deferred"
+    },
+    {
+      "citation_key": "hibbeler2016statics",
+      "title": "Engineering Mechanics: Statics",
+      "authors_or_institution": "Russell C. Hibbeler",
+      "publication_details": "14th edition, Pearson, Hoboken, NJ, 2016 (print copyright 2015/2016), ISBN 978-0-13-391892-2",
+      "doi_or_url": "https://www.pearson.com/en-us/subject-catalog/p/engineering-mechanics-statics/P200000007371/9780135681879",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.statics"
+      ],
+      "source_to_claim_relationships": [
+        "Particle and rigid-body idealizations, force vectors, equilibrium, moments, friction, and centroids (Ch. 1-5, 8-9)"
+      ],
+      "accessibility": "Commercial university textbook (Pearson 14th edition catalog page verified; hardcover ISBN 978-0-13-391892-2)",
+      "known_rights_information": "All rights reserved (Pearson Education); no text, figures, or problems reproduced",
+      "unresolved_rights_status": "Bibliographic citation only; formal rights review deferred"
+    },
+    {
+      "citation_key": "hibbeler2016dynamics",
+      "title": "Engineering Mechanics: Dynamics",
+      "authors_or_institution": "Russell C. Hibbeler",
+      "publication_details": "14th edition, Pearson, Hoboken, NJ, 2016, ISBN 978-0-13-391538-9",
+      "doi_or_url": "https://exchange.pearson.com/products/0ac60a88-51ef-11be-8151-f3b1767f1e8c/engineering-mechanics-dynamics-14e-by-russell-c-hibbeler/",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.dynamics"
+      ],
+      "source_to_claim_relationships": [
+        "Particle kinematics, kinetics (force-acceleration, work-energy, impulse-momentum), and planar rigid-body rotation (Ch. 12-16)"
+      ],
+      "accessibility": "Commercial university textbook (publisher catalog verified)",
+      "known_rights_information": "All rights reserved (Pearson Education); no text or problems reproduced",
+      "unresolved_rights_status": "Bibliographic citation only; formal rights review deferred"
+    },
+    {
+      "citation_key": "beer2018vector",
+      "title": "Vector Mechanics for Engineers: Statics and Dynamics",
+      "authors_or_institution": "Ferdinand P. Beer, E. Russell Johnston, Jr., David F. Mazurek, Phillip J. Cornwell, and Brian P. Self",
+      "publication_details": "12th edition, McGraw-Hill Education, New York, NY, 2018, ISBN 978-1-259-63809-1",
+      "doi_or_url": "ISBN: 978-1-259-63809-1 (no DOI; commercial print/eBook edition)",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.statics",
+        "engineering.fundamentals.dynamics"
+      ],
+      "source_to_claim_relationships": [
+        "Vector force systems, equivalent systems, rigid-body equilibrium, centroids, dry friction (Ch. 1-5, 8)",
+        "Particle kinematics, work-energy, and impulse-momentum methods (Ch. 11, 13-14)"
+      ],
+      "accessibility": "Commercial university textbook (library/publisher bibliographic metadata verified)",
+      "known_rights_information": "All rights reserved (McGraw-Hill Education); no text or figures reproduced",
+      "unresolved_rights_status": "Bibliographic citation only; formal rights review deferred"
+    },
+    {
+      "citation_key": "kleppner2014mechanics",
+      "title": "An Introduction to Mechanics",
+      "authors_or_institution": "Daniel Kleppner and Robert Kolenkow",
+      "publication_details": "2nd edition, Cambridge University Press, Cambridge, UK, 2014, ISBN 978-0-521-19811-0",
+      "doi_or_url": "https://www.cambridge.org/9780521198110",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.dynamics"
+      ],
+      "source_to_claim_relationships": [
+        "Newtonian inertia, inertial reference frames, momentum/energy principles, and limits of classical mechanics"
+      ],
+      "accessibility": "Commercial university textbook (Cambridge University Press)",
+      "known_rights_information": "Copyright D. Kleppner and R. Kolenkow / Cambridge University Press; bibliographic citation only",
+      "unresolved_rights_status": "Bibliographic citation only; formal rights review deferred"
+    },
+    {
+      "citation_key": "goodno2018mechanics",
+      "title": "Mechanics of Materials",
+      "authors_or_institution": "Barry J. Goodno and James M. Gere",
+      "publication_details": "9th edition, Cengage Learning, Boston, MA, 2018, ISBN 978-1-337-09334-7",
+      "doi_or_url": "https://www.cengage.com/c/mechanics-of-materials-9e-goodno-gere/9781337093347",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.stress-strain"
+      ],
+      "source_to_claim_relationships": [
+        "Normal/shear stress and strain, mechanical properties, elasticity/plasticity, Hooke's law, Poisson's ratio, axial elongation, isotropic G-E-nu identity, stress concentrations (Ch. 1-3)"
+      ],
+      "accessibility": "Commercial university textbook (Cengage Learning)",
+      "known_rights_information": "All rights reserved (Cengage Learning); original explanations and hypothetical classroom numbers used",
+      "unresolved_rights_status": "Bibliographic citation only; formal rights review deferred"
+    },
+    {
+      "citation_key": "beer2020materials",
+      "title": "Mechanics of Materials",
+      "authors_or_institution": "Ferdinand P. Beer, E. Russell Johnston, Jr., John T. DeWolf, and David F. Mazurek",
+      "publication_details": "8th edition, McGraw-Hill Education, New York, NY, 2020, ISBN 978-1-260-11327-3",
+      "doi_or_url": "https://www.mheducation.com/highered/product/mechanics-of-materials-beer.html",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.stress-strain"
+      ],
+      "source_to_claim_relationships": [
+        "Concept of average normal and direct shear stress, axial loading deformation, and elastic vs. nonelastic behavior (Ch. 1-2)"
+      ],
+      "accessibility": "Commercial university textbook (McGraw-Hill Education)",
+      "known_rights_information": "All rights reserved (McGraw-Hill Education); no text or figures reproduced",
+      "unresolved_rights_status": "Bibliographic citation only; formal rights review deferred"
+    },
+    {
+      "citation_key": "cengel2019thermodynamics",
+      "title": "Thermodynamics: An Engineering Approach",
+      "authors_or_institution": "Yunus A. Cengel, Michael A. Boles, and Mehmet Kanoglu",
+      "publication_details": "9th edition, McGraw-Hill Education, New York, NY, 2019, ISBN 978-1-260-09268-4",
+      "doi_or_url": "https://www.mheducation.com/highered/product/thermodynamics-an-engineering-approach-cengel.html",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.thermodynamics"
+      ],
+      "source_to_claim_relationships": [
+        "Systems, boundaries, intensive/extensive properties, Zeroth/First/Second Laws, closed-system energy balances, specific heats, ideal-gas model, and entropy (Ch. 1-4, 6-7)"
+      ],
+      "accessibility": "Commercial university textbook (McGraw-Hill Education)",
+      "known_rights_information": "All rights reserved (McGraw-Hill Education); no text or tables reproduced",
+      "unresolved_rights_status": "Bibliographic citation only; formal rights review deferred"
+    },
+    {
+      "citation_key": "moran2018thermodynamics",
+      "title": "Fundamentals of Engineering Thermodynamics",
+      "authors_or_institution": "Michael J. Moran, Howard N. Shapiro, Daisie D. Boettner, and Margaret B. Bailey",
+      "publication_details": "9th edition, John Wiley & Sons, Hoboken, NJ, 2018, ISBN 978-1-119-39138-8",
+      "doi_or_url": "https://www.wiley.com/en-us/shop/general-introductory-mechanical-engineering/fundamentals-of-engineering-thermodynamics-9th-edition-p-9781119391388",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.thermodynamics"
+      ],
+      "source_to_claim_relationships": [
+        "Closed-system First Law sign convention Delta U = Q - W, property evaluation, Second Law, entropy balance, and Carnot efficiency bound (Ch. 1-3, 5-6)"
+      ],
+      "accessibility": "Commercial university textbook (John Wiley & Sons)",
+      "known_rights_information": "All rights reserved (Wiley); bibliographic citation only",
+      "unresolved_rights_status": "Bibliographic citation only; formal rights review deferred"
+    },
+    {
+      "citation_key": "lambert2002entropy",
+      "title": "Disorder--A Cracked Crutch for Supporting Entropy Discussions",
+      "authors_or_institution": "Frank L. Lambert",
+      "publication_details": "Journal of Chemical Education, Vol. 79, No. 2, pp. 187-192, February 2002",
+      "doi_or_url": "https://doi.org/10.1021/ed079p187",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.thermodynamics"
+      ],
+      "source_to_claim_relationships": [
+        "Peer-reviewed critique against equating entropy solely with 'disorder'; framing entropy change as energy dispersal across accessible microstates"
+      ],
+      "accessibility": "Peer-reviewed ACS journal article (abstract/DOI publicly indexed; PDF paywalled)",
+      "known_rights_information": "Copyright American Chemical Society and Division of Chemical Education",
+      "unresolved_rights_status": "Cited for conceptual scientific framing only; no verbatim reproduction"
+    },
+    {
+      "citation_key": "astrom2021feedback",
+      "title": "Feedback Systems: An Introduction for Scientists and Engineers",
+      "authors_or_institution": "Karl Johan Astrom and Richard M. Murray",
+      "publication_details": "2nd edition, Princeton University Press, Princeton, NJ, 2021, ISBN 978-0-691-19398-4 (1st ed. web PDF archived via Caltech)",
+      "doi_or_url": "https://www.cds.caltech.edu/~murray/books/AM05/pdf/am08-complete_22Feb09.pdf",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.system-modeling"
+      ],
+      "source_to_claim_relationships": [
+        "System modeling methodology, state-space ODE and difference representations, linearization, and modeling uncertainty"
+      ],
+      "accessibility": "Publisher print edition (2nd ed., 2021) and author-hosted electronic version of 1st ed. at Caltech",
+      "known_rights_information": "Copyright Princeton University Press / authors; electronic version hosted by authors for educational reading",
+      "unresolved_rights_status": "Bibliographic citation only; formal rights review deferred"
+    },
+    {
+      "citation_key": "oberkampf2010vv",
+      "title": "Verification and Validation in Scientific Computing",
+      "authors_or_institution": "William L. Oberkampf and Christopher J. Roy",
+      "publication_details": "Cambridge University Press, Cambridge, UK, 2010, ISBN 978-0-521-11360-1",
+      "doi_or_url": "https://doi.org/10.1017/CBO9780511760396",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.system-modeling",
+        "engineering.fundamentals.optimization"
+      ],
+      "source_to_claim_relationships": [
+        "Rigorous distinction between computational verification ('solving equations right'), empirical validation ('solving right equations'), and predictive uncertainty (Ch. 2-3, 5-6, 10, 13)"
+      ],
+      "accessibility": "Academic monograph via Cambridge Core",
+      "known_rights_information": "Copyright W. L. Oberkampf and C. J. Roy / Cambridge University Press",
+      "unresolved_rights_status": "Bibliographic citation only; formal rights review deferred"
+    },
+    {
+      "citation_key": "boyd2004convex",
+      "title": "Convex Optimization",
+      "authors_or_institution": "Stephen Boyd and Lieven Vandenberghe",
+      "publication_details": "Cambridge University Press, Cambridge, UK, 2004, ISBN 978-0-521-83378-3",
+      "doi_or_url": "https://web.stanford.edu/~boyd/cvxbook/",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.optimization"
+      ],
+      "source_to_claim_relationships": [
+        "Mathematical optimization problem structure (Sec. 1.1), convex functions (Ch. 3), global optimality of local minima (Ch. 4), vector/Pareto optimization (Sec. 4.7), and gradient descent (Ch. 9)"
+      ],
+      "accessibility": "Free author-hosted PDF permitted by Cambridge University Press at Stanford URL",
+      "known_rights_information": "Copyright Cambridge University Press 2004; free web PDF hosted by authors",
+      "unresolved_rights_status": "Bibliographic citation only; formal rights review deferred"
+    },
+    {
+      "citation_key": "nocedal2006numerical",
+      "title": "Numerical Optimization",
+      "authors_or_institution": "Jorge Nocedal and Stephen J. Wright",
+      "publication_details": "2nd edition, Springer, New York, NY, 2006, ISBN 978-0-387-30303-1",
+      "doi_or_url": "https://doi.org/10.1007/978-0-387-40065-5",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.optimization"
+      ],
+      "source_to_claim_relationships": [
+        "Fundamentals of unconstrained optimization, local vs. global solutions, line search/gradient methods, and constrained optimality theory (Ch. 1-3, 12)"
+      ],
+      "accessibility": "Academic textbook via SpringerLink",
+      "known_rights_information": "All rights reserved (Springer); bibliographic citation only",
+      "unresolved_rights_status": "Bibliographic citation only; formal rights review deferred"
+    },
+    {
+      "citation_key": "martins2022optimization",
+      "title": "Engineering Design Optimization",
+      "authors_or_institution": "Joaquim R. R. A. Martins and Andrew Ning",
+      "publication_details": "Cambridge University Press, Cambridge, UK, January 2022, ISBN 978-1-108-83341-7",
+      "doi_or_url": "https://doi.org/10.1017/9781108980647",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.optimization"
+      ],
+      "source_to_claim_relationships": [
+        "Engineering optimization formulation (Ch. 1), unconstrained/constrained gradient methods (Ch. 4-5), multi-objective optimization and Pareto optimality (Ch. 9)"
+      ],
+      "accessibility": "Free electronic PDF available at https://mdobook.github.io alongside Cambridge print edition",
+      "known_rights_information": "Copyright J. R. R. A. Martins and A. Ning / Cambridge University Press 2022",
+      "unresolved_rights_status": "Bibliographic citation only; formal rights review deferred"
+    },
+    {
+      "citation_key": "openstax2016vol1",
+      "title": "University Physics Volume 1",
+      "authors_or_institution": "William Moebs, Samuel J. Ling, and Jeff Sanny (OpenStax, Rice University)",
+      "publication_details": "OpenStax, Rice University, Houston, TX, 2016, ISBN 978-1-938168-27-7",
+      "doi_or_url": "https://openstax.org/books/university-physics-volume-1/pages/1-introduction",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.statics",
+        "engineering.fundamentals.dynamics",
+        "engineering.fundamentals.stress-strain"
+      ],
+      "source_to_claim_relationships": [
+        "SI units, vectors, 1D/2D motion, Newton's laws, work-energy, momentum, fixed-axis rotation, static equilibrium, and elasticity (Ch. 1-10, 12)"
+      ],
+      "accessibility": "Open educational resource (web and PDF free at openstax.org)",
+      "known_rights_information": "OpenStax web portal (2026) specifies CC BY-NC-SA 4.0 (original 2016 print listed CC BY 4.0); no text copied",
+      "unresolved_rights_status": "NC/SA compatibility with future AZWORXSCIENCE licensing requires human clearance; bibliographic citation only"
+    },
+    {
+      "citation_key": "openstax2016vol2",
+      "title": "University Physics Volume 2",
+      "authors_or_institution": "William Moebs, Samuel J. Ling, and Jeff Sanny (OpenStax, Rice University)",
+      "publication_details": "OpenStax, Rice University, Houston, TX, 2016, ISBN 978-1-938168-16-1",
+      "doi_or_url": "https://openstax.org/details/books/university-physics-volume-2",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.thermodynamics"
+      ],
+      "source_to_claim_relationships": [
+        "Unit 1 Thermodynamics: Temperature and Heat (Ch. 1), Kinetic Theory (Ch. 2), First Law Delta E_int = Q - W (Ch. 3), Second Law & Carnot engines (Ch. 4)"
+      ],
+      "accessibility": "Open educational resource (web and PDF free at openstax.org)",
+      "known_rights_information": "OpenStax web portal (2026) specifies CC BY-NC-SA 4.0; no text copied",
+      "unresolved_rights_status": "NC/SA compatibility requires human clearance; bibliographic citation only"
+    },
+    {
+      "citation_key": "mitocw2001",
+      "title": "2.001 Mechanics & Materials I, Fall 2006",
+      "authors_or_institution": "Carol Livermore, Henrik Schmidt, James H. Williams, and Simona Socrate (MIT OpenCourseWare)",
+      "publication_details": "MIT OpenCourseWare, Massachusetts Institute of Technology, Fall 2006",
+      "doi_or_url": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.statics",
+        "engineering.fundamentals.stress-strain"
+      ],
+      "source_to_claim_relationships": [
+        "Part 1 Statics & equilibrium; Part 3 Mechanics of Deformable Bodies; Part 6 Linear Elasticity"
+      ],
+      "accessibility": "Open courseware freely accessible online at ocw.mit.edu",
+      "known_rights_information": "MIT OpenCourseWare standard license CC BY-NC-SA 4.0 (with non-commercial AI/derivative restrictions); no course text copied",
+      "unresolved_rights_status": "Cited bibliographically only; NC-SA terms require formal human rights clearance"
+    },
+    {
+      "citation_key": "mitocw2003sc",
+      "title": "2.003SC Engineering Dynamics, Fall 2011",
+      "authors_or_institution": "J. Kim Vandiver and David Gossard (MIT OpenCourseWare)",
+      "publication_details": "MIT OpenCourseWare, Massachusetts Institute of Technology, Fall 2011",
+      "doi_or_url": "https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.dynamics",
+        "engineering.fundamentals.system-modeling"
+      ],
+      "source_to_claim_relationships": [
+        "Newton's laws, vectors, inertial reference frames, rotational motion, free-body diagrams, and lumped-parameter dynamic modeling"
+      ],
+      "accessibility": "Open courseware freely accessible online at ocw.mit.edu",
+      "known_rights_information": "MIT OpenCourseWare CC BY-NC-SA 4.0; no course text copied",
+      "unresolved_rights_status": "Cited bibliographically only; formal rights clearance deferred"
+    },
+    {
+      "citation_key": "mitocw1803",
+      "title": "18.03 Differential Equations, Spring 2010",
+      "authors_or_institution": "Haynes Miller and Arthur Mattuck (MIT OpenCourseWare)",
+      "publication_details": "MIT OpenCourseWare, Massachusetts Institute of Technology, Spring 2010",
+      "doi_or_url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.system-modeling"
+      ],
+      "source_to_claim_relationships": [
+        "Supplementary Notes Ch. 1-3 (First-order linear ODE modeling, system-signal-response, superposition) and Ch. 9 (initial conditions)"
+      ],
+      "accessibility": "Open courseware freely accessible online at ocw.mit.edu",
+      "known_rights_information": "MIT OpenCourseWare CC BY-NC-SA 4.0; no course text copied",
+      "unresolved_rights_status": "Cited bibliographically only; formal rights clearance deferred"
+    },
+    {
+      "citation_key": "mitocw15053",
+      "title": "15.053 Optimization Methods in Management Science, Spring 2013",
+      "authors_or_institution": "James Orlin and Ebrahim Nasrabadi (MIT OpenCourseWare)",
+      "publication_details": "MIT OpenCourseWare, Massachusetts Institute of Technology, Spring 2013",
+      "doi_or_url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/",
+      "applicable_concept_ids": [
+        "engineering.fundamentals.optimization"
+      ],
+      "source_to_claim_relationships": [
+        "Lecture 1 optimization paradigm: decision variables, objective functions, constraints, feasible vs. infeasible solutions, optimal solutions"
+      ],
+      "accessibility": "Open courseware freely accessible online at ocw.mit.edu",
+      "known_rights_information": "MIT OpenCourseWare CC BY-NC-SA 4.0; no course text copied",
+      "unresolved_rights_status": "Cited bibliographically only; formal rights clearance deferred"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "concept_id": "engineering.fundamentals.thermodynamics",
+  "version": "0.1.0",
+  "execution_status": "prototype_verified_12_of_12_in_python_3_11_8_post_export_not_run",
+  "tolerance_policy": "Exact SI definitions, CODATA 2022 exact R, and analytical logarithm/ratio formulas; abs_tol=1e-12, rel_tol=1e-12 unless scaled.",
+  "cases": [
+    {
+      "id": "THERMO_U01",
+      "category": "unit_consistency",
+      "function": "celsius_to_kelvin",
+      "input": {
+        "temp_c": 25.0
+      },
+      "expected": 298.15,
+      "analytical_reference": "Exact BIPM SI definition: T = t + 273.15 = 25.0 + 273.15 = 298.15 K.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERMO_B01",
+      "category": "boundary",
+      "function": "celsius_to_kelvin",
+      "input": {
+        "temp_c": -273.15
+      },
+      "expected": 0.0,
+      "analytical_reference": "Absolute zero boundary: -273.15 deg C + 273.15 = 0.0 K.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERMO_U02",
+      "category": "unit_consistency",
+      "function": "kelvin_to_celsius",
+      "input": {
+        "temp_k": 373.15
+      },
+      "expected": 100.0,
+      "analytical_reference": "Exact SI inverse conversion: t = 373.15 - 273.15 = 100.0 deg C.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERMO_S01",
+      "category": "sign_convention",
+      "function": "first_law_closed_system_delta_u_j",
+      "input": {
+        "heat_in_j": 500.0,
+        "work_by_system_j": 200.0
+      },
+      "expected": 300.0,
+      "analytical_reference": "Declared convention Delta U = Q - W: +500 J heat in minus +200 J work done by system = +300 J internal energy increase.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERMO_S02",
+      "category": "sign_convention",
+      "function": "first_law_closed_system_delta_u_j",
+      "input": {
+        "heat_in_j": 0.0,
+        "work_by_system_j": -150.0
+      },
+      "expected": 150.0,
+      "analytical_reference": "Adiabatic compression: Q = 0, work done ON system means W = -150 J => Delta U = 0 - (-150) = +150 J.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERMO_N01",
+      "category": "normal",
+      "function": "sensible_heat_transfer_j",
+      "input": {
+        "mass_kg": 2.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "delta_temp_k": 10.0
+      },
+      "expected": 83600.0,
+      "analytical_reference": "Q = m*c*Delta T = 2.0 kg * 4180 J/(kg*K) * 10.0 K = 83600 J.",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERMO_N02",
+      "category": "normal",
+      "function": "ideal_gas_pressure_pa",
+      "input": {
+        "moles_mol": 1.0,
+        "temp_k": 300.0,
+        "volume_m3": 0.025
+      },
+      "expected": 99773.55141783888,
+      "analytical_reference": "P = nRT/V = 1 * 8.31446261815324 * 300 / 0.025 = 8.31446261815324 * 12000 = 99773.55141783888 Pa (exact decimal product).",
+      "abs_tol": 1e-8,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERMO_N03",
+      "category": "normal",
+      "function": "isobaric_boundary_work_j",
+      "input": {
+        "pressure_pa": 100000.0,
+        "delta_volume_m3": 0.004
+      },
+      "expected": 400.0,
+      "analytical_reference": "W = P * Delta V = 1e5 Pa * 4e-3 m^3 = 400.0 J (positive expansion work done by system).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERMO_N04",
+      "category": "normal",
+      "function": "isothermal_reversible_entropy_change_j_k",
+      "input": {
+        "heat_rev_in_j": 600.0,
+        "temp_k": 300.0
+      },
+      "expected": 2.0,
+      "analytical_reference": "Delta S = Q_rev / T = 600 J / 300 K = 2.0 J/K.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERMO_N05",
+      "category": "normal",
+      "function": "constant_heat_capacity_entropy_change_j_k",
+      "input": {
+        "mass_kg": 1.0,
+        "specific_heat_j_kg_k": 1000.0,
+        "t_initial_k": 300.0,
+        "t_final_k": 600.0
+      },
+      "expected": 693.1471805599453,
+      "analytical_reference": "Delta S = 1 * 1000 * ln(600/300) = 1000 * ln(2) = 693.1471805599453 J/K.",
+      "abs_tol": 1e-10,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERMO_B02",
+      "category": "boundary",
+      "function": "carnot_efficiency_bound",
+      "input": {
+        "t_cold_k": 300.0,
+        "t_hot_k": 300.0
+      },
+      "expected": 0.0,
+      "analytical_reference": "Degenerate zero-temperature-difference reservoirs: eta_Carnot = 1 - 300/300 = 0.0 (Kelvin-Planck statement).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERMO_X01",
+      "category": "invalid",
+      "function": "carnot_efficiency_bound",
+      "input": {
+        "t_cold_k": 400.0,
+        "t_hot_k": 300.0
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "T_cold cannot exceed T_hot for a heat engine bound (would yield unphysical negative efficiency).",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    }
+  ]
+}

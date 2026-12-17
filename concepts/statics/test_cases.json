@@ -1,0 +1,221 @@
+{
+  "concept_id": "engineering.fundamentals.statics",
+  "version": "0.1.0",
+  "execution_status": "prototype_verified_12_of_12_in_python_3_11_8_post_export_not_run",
+  "tolerance_policy": "Exact analytical values derived by hand/rational geometry; float comparisons use abs_tol=1e-12, rel_tol=1e-12.",
+  "cases": [
+    {
+      "id": "STATICS_N01",
+      "category": "normal",
+      "function": "force_components_2d",
+      "input": {
+        "magnitude_n": 100.0,
+        "angle_deg": 60.0
+      },
+      "expected": [
+        50.0,
+        86.60254037844386
+      ],
+      "analytical_reference": "Fx = 100*cos(60 deg) = 50 N exact; Fy = 100*sin(60 deg) = 50*sqrt(3) = 86.60254037844386 N.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STATICS_N02",
+      "category": "normal",
+      "function": "resultant_force_2d",
+      "input": {
+        "forces_n": [
+          [30.0, 0.0],
+          [0.0, 40.0]
+        ]
+      },
+      "expected": {
+        "fx_n": 30.0,
+        "fy_n": 40.0,
+        "magnitude_n": 50.0,
+        "angle_deg": 53.13010235415598
+      },
+      "analytical_reference": "3-4-5 Pythagorean triple: Rx=30 N, Ry=40 N, ||R||=sqrt(900+1600)=50 N, theta=atan(4/3)*180/pi.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STATICS_D01",
+      "category": "degenerate",
+      "function": "resultant_force_2d",
+      "input": {
+        "forces_n": [
+          [25.0, -15.0],
+          [-25.0, 15.0]
+        ]
+      },
+      "expected": {
+        "fx_n": 0.0,
+        "fy_n": 0.0,
+        "magnitude_n": 0.0,
+        "angle_deg": 0.0
+      },
+      "analytical_reference": "Opposite equal vectors cancel exactly: R = (0, 0) N, ||R|| = 0 N, degenerate angle convention = 0 deg.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STATICS_S01",
+      "category": "sign_convention",
+      "function": "moment_2d_about_point",
+      "input": {
+        "force_xy_n": [0.0, 10.0],
+        "application_xy_m": [2.5, 0.0],
+        "reference_xy_m": [0.0, 0.0]
+      },
+      "expected": 25.0,
+      "analytical_reference": "M_z = r_x*F_y - r_y*F_x = 2.5*10 - 0 = +25 N*m (CCW positive).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STATICS_S02",
+      "category": "sign_convention",
+      "function": "moment_2d_about_point",
+      "input": {
+        "force_xy_n": [0.0, -10.0],
+        "application_xy_m": [2.5, 0.0],
+        "reference_xy_m": [0.0, 0.0]
+      },
+      "expected": -25.0,
+      "analytical_reference": "Downward force at +x produces clockwise moment: M_z = 2.5*(-10) = -25 N*m (CW negative).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STATICS_I01",
+      "category": "invariant",
+      "function": "moment_2d_about_point",
+      "input": {
+        "force_xy_n": [6.0, 8.0],
+        "application_xy_m": [4.0, 4.0],
+        "reference_xy_m": [1.0, 0.0]
+      },
+      "expected": 0.0,
+      "analytical_reference": "Line of action passes through (1,0) because r=(3,4) is parallel to F=(6,8): 3*8 - 4*6 = 0 N*m (principle of transmissibility).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STATICS_I02",
+      "category": "invariant",
+      "function": "check_rigid_body_equilibrium_2d",
+      "input": {
+        "force_applications": [
+          [[0.0, 90.0], [0.0, 0.0]],
+          [[0.0, -120.0], [1.0, 0.0]],
+          [[0.0, 30.0], [4.0, 0.0]]
+        ],
+        "reference_xy_m": [10.0, -5.0]
+      },
+      "expected": {
+        "sum_fx_n": 0.0,
+        "sum_fy_n": 0.0,
+        "sum_mz_nm": 0.0,
+        "translational_equilibrium": true,
+        "rotational_equilibrium": true,
+        "in_static_equilibrium": true
+      },
+      "analytical_reference": "Balanced system sum F=(0,0) N; sum M about ANY point O=(10,-5) is invariant and equals (-10)(90)+(-9)(-120)+(-6)(30) = -900+1080-180 = 0 N*m.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STATICS_M01",
+      "category": "model_assumption",
+      "function": "check_rigid_body_equilibrium_2d",
+      "input": {
+        "force_applications": [
+          [[0.0, 10.0], [0.0, 0.0]],
+          [[0.0, -10.0], [2.0, 0.0]]
+        ],
+        "reference_xy_m": [0.0, 0.0]
+      },
+      "expected": {
+        "sum_fx_n": 0.0,
+        "sum_fy_n": 0.0,
+        "sum_mz_nm": -20.0,
+        "translational_equilibrium": true,
+        "rotational_equilibrium": false,
+        "in_static_equilibrium": false
+      },
+      "analytical_reference": "Pure force couple: sum F = 0 (translational equilibrium holds) but net moment M_z = -20 N*m != 0 (not in rotational equilibrium).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STATICS_N03",
+      "category": "normal",
+      "function": "center_of_mass_discrete_2d",
+      "input": {
+        "point_masses": [
+          [2.0, 0.0, 0.0],
+          [3.0, 5.0, 10.0]
+        ]
+      },
+      "expected": [
+        3.0,
+        6.0
+      ],
+      "analytical_reference": "x_cm = (2*0 + 3*5)/(2+3) = 15/5 = 3.0 m; y_cm = (2*0 + 3*10)/5 = 30/5 = 6.0 m.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STATICS_B01",
+      "category": "boundary",
+      "function": "static_friction_check",
+      "input": {
+        "normal_force_n": 50.0,
+        "applied_tangential_n": 20.0,
+        "mu_static": 0.4
+      },
+      "expected": {
+        "max_static_friction_n": 20.0,
+        "required_friction_n": -20.0,
+        "impending_slip": false,
+        "static_equilibrium_possible": true
+      },
+      "analytical_reference": "Exact boundary of impending motion: f_{s,max} = 0.4*50 = 20 N == |F_t|, so equilibrium holds at threshold with friction opposing F_t (-20 N).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STATICS_N04",
+      "category": "normal",
+      "function": "solve_two_point_vertical_reactions_1d",
+      "input": {
+        "span_m": 4.0,
+        "point_loads_n_m": [
+          [120.0, 1.0]
+        ]
+      },
+      "expected": [
+        90.0,
+        30.0
+      ],
+      "analytical_reference": "Sum M_A=0 => 4*R_B = 120*1 => R_B=30 N; Sum F_y=0 => R_A = 120-30 = 90 N.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STATICS_X01",
+      "category": "invalid",
+      "function": "force_components_2d",
+      "input": {
+        "magnitude_n": -5.0,
+        "angle_deg": 30.0
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Force magnitude must be non-negative (>= 0 N); negative magnitude violates vector norm definition.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    }
+  ]
+}

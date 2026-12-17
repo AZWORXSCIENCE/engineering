@@ -1,0 +1,168 @@
+{
+  "concept_id": "engineering.fundamentals.stress-strain",
+  "version": "0.1.0",
+  "execution_status": "prototype_verified_12_of_12_in_python_3_11_8_post_export_not_run",
+  "tolerance_policy": "Exact algebraic/rational constitutive equations; float comparisons use scaled abs_tol and rel_tol=1e-12.",
+  "cases": [
+    {
+      "id": "SS_N01",
+      "category": "normal",
+      "function": "normal_stress_pa",
+      "input": {
+        "axial_force_n": 20000.0,
+        "area_m2": 0.0004
+      },
+      "expected": 50000000.0,
+      "analytical_reference": "sigma = F / A = 20000 N / (4e-4 m^2) = 5e7 Pa (50 MPa, tensile positive).",
+      "abs_tol": 1e-6,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SS_S01",
+      "category": "sign_convention",
+      "function": "normal_stress_pa",
+      "input": {
+        "axial_force_n": -12000.0,
+        "area_m2": 0.0003
+      },
+      "expected": -40000000.0,
+      "analytical_reference": "Compressive axial force F = -12000 N over A = 3e-4 m^2 yields sigma = -4e7 Pa (-40 MPa).",
+      "abs_tol": 1e-6,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SS_N02",
+      "category": "normal",
+      "function": "normal_strain",
+      "input": {
+        "delta_length_m": 0.001,
+        "original_length_m": 2.0
+      },
+      "expected": 0.0005,
+      "analytical_reference": "epsilon = Delta L / L_0 = 0.001 m / 2.0 m = 5e-4 (dimensionless).",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SS_N03",
+      "category": "normal",
+      "function": "shear_stress_pa",
+      "input": {
+        "shear_force_n": 6000.0,
+        "shear_area_m2": 0.0002
+      },
+      "expected": 30000000.0,
+      "analytical_reference": "tau = V / A_s = 6000 N / 2e-4 m^2 = 3e7 Pa (30 MPa).",
+      "abs_tol": 1e-6,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SS_N04",
+      "category": "normal",
+      "function": "shear_strain_small_angle",
+      "input": {
+        "lateral_displacement_m": 0.0002,
+        "height_m": 0.1
+      },
+      "expected": 0.002,
+      "analytical_reference": "Small-angle shear strain gamma = delta_s / h = 0.0002 / 0.1 = 0.002 rad (dimensionless).",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SS_N05",
+      "category": "normal",
+      "function": "hookes_law_stress_pa",
+      "input": {
+        "youngs_modulus_pa": 200000000000.0,
+        "strain": 0.00025
+      },
+      "expected": 50000000.0,
+      "analytical_reference": "Linear proportionality sigma = E*epsilon = (2e11 Pa)*(2.5e-4) = 5e7 Pa (50 MPa).",
+      "abs_tol": 1e-6,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SS_U01",
+      "category": "unit_consistency",
+      "function": "axial_elongation_m",
+      "input": {
+        "axial_force_n": 20000.0,
+        "original_length_m": 2.0,
+        "area_m2": 0.0004,
+        "youngs_modulus_pa": 200000000000.0
+      },
+      "expected": 0.0005,
+      "analytical_reference": "Delta L = (F*L_0)/(A*E) = (20000*2)/(4e-4 * 2e11) = 40000 / 8e7 = 5e-4 m (0.5 mm); units: (N*m)/(m^2 * N/m^2) = m.",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SS_D01",
+      "category": "degenerate",
+      "function": "axial_elongation_m",
+      "input": {
+        "axial_force_n": 0.0,
+        "original_length_m": 1.5,
+        "area_m2": 0.001,
+        "youngs_modulus_pa": 70000000000.0
+      },
+      "expected": 0.0,
+      "analytical_reference": "Zero axial load produces identically zero linear-elastic elongation: Delta L = 0 m.",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SS_S02",
+      "category": "sign_convention",
+      "function": "lateral_strain_poisson",
+      "input": {
+        "axial_strain": 0.001,
+        "poissons_ratio": 0.3
+      },
+      "expected": -0.0003,
+      "analytical_reference": "Positive tensile axial strain with nu = 0.3 induces lateral contraction: epsilon_lat = -0.3 * 0.001 = -3e-4.",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SS_I01",
+      "category": "invariant",
+      "function": "isotropic_shear_modulus_pa",
+      "input": {
+        "youngs_modulus_pa": 210000000000.0,
+        "poissons_ratio": 0.25
+      },
+      "expected": 84000000000.0,
+      "analytical_reference": "Isotropic elastic identity G = E / (2*(1+nu)) = 210e9 / (2*1.25) = 210e9 / 2.5 = 84e9 Pa (84 GPa).",
+      "abs_tol": 1e-3,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SS_X01",
+      "category": "invalid",
+      "function": "isotropic_shear_modulus_pa",
+      "input": {
+        "youngs_modulus_pa": 200000000000.0,
+        "poissons_ratio": 0.5
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Isotropic linear-elastic bulk modulus K = E/(3*(1-2*nu)) diverges at nu = 0.5; strict inequality -1 < nu < 0.5 enforced.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "SS_X02",
+      "category": "invalid",
+      "function": "normal_strain",
+      "input": {
+        "delta_length_m": -2.0,
+        "original_length_m": 2.0
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Compression to zero or negative final length (Delta L <= -L_0) is physically impossible in continuum deformation.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    }
+  ]
+}

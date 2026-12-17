@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.2.0",
+  "id": "engineering.fundamentals.thermodynamics",
+  "title": "Thermodynamics",
+  "domain": "engineering",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "physics.mechanics.energy-conservation",
+    "physics.measurement.si-units"
+  ],
+  "learning_objectives": [
+    "Classify open, closed, and isolated thermodynamic systems and distinguish intensive from extensive properties.",
+    "Differentiate temperature, heat transfer, and internal energy, and apply exact SI kelvin-Celsius temperature conversions.",
+    "Formulate closed-system energy balances using the First Law of Thermodynamics under a declared sign convention (Delta U = Q - W).",
+    "Explain the Zeroth and Second Laws of Thermodynamics, entropy as a state function quantifying energy dispersal across accessible microstates, reversible versus irreversible processes, ideal-gas relations, and the Carnot efficiency upper bound."
+  ],
+  "assumptions": [
+    "Systems are analyzed in local or global macroscopic thermodynamic equilibrium where state properties (T, P, U, S) are well defined.",
+    "Closed-system First Law sign convention defines Q > 0 as heat transfer into the system and W > 0 as work done by the system on its surroundings.",
+    "Ideal-gas equation of state P*V = n*R*T neglects intermolecular forces and finite molecular volume.",
+    "Sensible heat Q = m*c*Delta T and entropy Delta S = m*c*ln(T_2/T_1) assume constant specific heat capacity and no phase change."
+  ],
+  "equations": [
+    {
+      "latex": "\\frac{t}{^\\circ\\text{C}} = \\frac{T}{\\text{K}} - 273.15",
+      "symbols": [
+        {
+          "symbol": "t",
+          "meaning": "Celsius temperature",
+          "unit": "deg C"
+        },
+        {
+          "symbol": "T",
+          "meaning": "Thermodynamic (absolute) temperature",
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "latex": "\\Delta U = Q - W",
+      "symbols": [
+        {
+          "symbol": "\\Delta U",
+          "meaning": "Change in internal energy of a stationary closed system",
+          "unit": "J"
+        },
+        {
+          "symbol": "Q",
+          "meaning": "Net heat transfer into the system (+ in, - out)",
+          "unit": "J"
+        },
+        {
+          "symbol": "W",
+          "meaning": "Net work done by the system on surroundings (+ by system, - on system)",
+          "unit": "J"
+        }
+      ]
+    },
+    {
+      "latex": "Q = m c \\Delta T, \\quad W_{\\text{isobaric}} = P \\Delta V",
+      "symbols": [
+        {
+          "symbol": "m",
+          "meaning": "System mass",
+          "unit": "kg"
+        },
+        {
+          "symbol": "c",
+          "meaning": "Constant specific heat capacity along the specified path",
+          "unit": "J/(kg*K)"
+        },
+        {
+          "symbol": "\\Delta T",
+          "meaning": "Temperature change (T_2 - T_1)",
+          "unit": "K"
+        },
+        {
+          "symbol": "P",
+          "meaning": "Uniform constant absolute pressure",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "\\Delta V",
+          "meaning": "Volume change (V_2 - V_1)",
+          "unit": "m^3"
+        }
+      ]
+    },
+    {
+      "latex": "P V = n R T",
+      "symbols": [
+        {
+          "symbol": "P",
+          "meaning": "Absolute pressure of an ideal gas",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "V",
+          "meaning": "System volume",
+          "unit": "m^3"
+        },
+        {
+          "symbol": "n",
+          "meaning": "Amount of substance",
+          "unit": "mol"
+        },
+        {
+          "symbol": "R",
+          "meaning": "Exact CODATA 2022 molar gas constant R = N_A * k (8.31446261815324)",
+          "unit": "J/(mol*K)"
+        },
+        {
+          "symbol": "T",
+          "meaning": "Absolute thermodynamic temperature",
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "latex": "\\Delta S = \\int_{\\text{rev}} \\frac{\\delta Q}{T}, \\quad \\Delta S_{\\text{universe}} = \\Delta S_{\\text{sys}} + \\Delta S_{\\text{surr}} \\ge 0, \\quad \\eta_{\\text{Carnot}} = 1 - \\frac{T_C}{T_H}",
+      "symbols": [
+        {
+          "symbol": "\\Delta S",
+          "meaning": "Change in thermodynamic entropy",
+          "unit": "J/K"
+        },
+        {
+          "symbol": "\\delta Q",
+          "meaning": "Infinitesimal reversible heat transfer into the system",
+          "unit": "J"
+        },
+        {
+          "symbol": "\\eta_{\\text{Carnot}}",
+          "meaning": "Theoretical reversible thermal efficiency upper bound",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "T_C",
+          "meaning": "Cold reservoir absolute temperature",
+          "unit": "K"
+        },
+        {
+          "symbol": "T_H",
+          "meaning": "Hot reservoir absolute temperature",
+          "unit": "K"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026si",
+    "newell2019nist330",
+    "mohr2025codata2022",
+    "cengel2019thermodynamics",
+    "moran2018thermodynamics",
+    "lambert2002entropy",
+    "openstax2016vol2"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-generated educational research draft pending independent human scientific review and formal rights clearance.",
+      "Abstract classroom macroscopic thermodynamics only; excludes pressure-vessel design, combustion systems, hazardous heating, refrigeration hardware, and operational engine specifications."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}
