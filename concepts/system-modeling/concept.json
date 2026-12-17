@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.2.0",
+  "id": "engineering.fundamentals.system-modeling",
+  "title": "System Modeling",
+  "domain": "engineering",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "engineering.fundamentals.dynamics",
+    "math.functions.linear-functions"
+  ],
+  "learning_objectives": [
+    "Define engineering systems, boundaries, inputs, outputs, state variables, parameters, initial conditions, and boundary conditions.",
+    "Classify static versus dynamic, linear versus nonlinear, deterministic versus stochastic, and continuous-time versus discrete-time models.",
+    "Formulate and solve elementary algebraic, first-order linear ordinary differential, and scalar discrete-time difference state-space models.",
+    "Evaluate dimensional consistency, local parameter sensitivity, numerical discretization stability, and the fundamental distinction between model verification and empirical validation."
+  ],
+  "assumptions": [
+    "Models are finite-dimensional, lumped-parameter, deterministic scalar abstractions with time-invariant parameters.",
+    "Linearity (superposition and homogeneity) holds only in idealized regimes or small neighborhoods around an operating equilibrium.",
+    "Explicit forward-Euler discretization of tau*(dx/dt) + x = k*u requires 0 < dt < 2*tau for numerical stability.",
+    "Verification against exact analytical benchmarks establishes mathematical/code correctness but does not establish empirical real-world validity."
+  ],
+  "equations": [
+    {
+      "latex": "y = k u + b",
+      "symbols": [
+        {
+          "symbol": "y",
+          "meaning": "Static system output",
+          "unit": "consistent output unit [Y]"
+        },
+        {
+          "symbol": "u",
+          "meaning": "System input",
+          "unit": "consistent input unit [U]"
+        },
+        {
+          "symbol": "k",
+          "meaning": "Static proportionality gain",
+          "unit": "[Y]/[U]"
+        },
+        {
+          "symbol": "b",
+          "meaning": "Constant output offset (zero for strict linearity)",
+          "unit": "[Y]"
+        }
+      ]
+    },
+    {
+      "latex": "x_{k+1} = a x_k + b u_k, \\quad y_k = c x_k + d u_k",
+      "symbols": [
+        {
+          "symbol": "x_k",
+          "meaning": "Discrete-time state variable at step k",
+          "unit": "state unit [X]"
+        },
+        {
+          "symbol": "u_k",
+          "meaning": "Discrete-time input at step k",
+          "unit": "input unit [U]"
+        },
+        {
+          "symbol": "y_k",
+          "meaning": "Discrete-time output at step k",
+          "unit": "output unit [Y]"
+        },
+        {
+          "symbol": "a",
+          "meaning": "State transition multiplier",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "b",
+          "meaning": "Input-to-state coupling parameter",
+          "unit": "[X]/[U]"
+        },
+        {
+          "symbol": "c",
+          "meaning": "State-to-output observation parameter",
+          "unit": "[Y]/[X]"
+        },
+        {
+          "symbol": "d",
+          "meaning": "Direct feedthrough parameter",
+          "unit": "[Y]/[U]"
+        }
+      ]
+    },
+    {
+      "latex": "\\tau \\frac{dx}{dt} + x = k u, \\quad x(t) = k u + (x_0 - k u) e^{-t/\\tau}",
+      "symbols": [
+        {
+          "symbol": "x(t)",
+          "meaning": "Continuous-time scalar state variable",
+          "unit": "state unit [X]"
+        },
+        {
+          "symbol": "x_0",
+          "meaning": "Initial state condition x(0)",
+          "unit": "state unit [X]"
+        },
+        {
+          "symbol": "\\tau",
+          "meaning": "First-order time constant",
+          "unit": "s"
+        },
+        {
+          "symbol": "k",
+          "meaning": "Steady-state gain",
+          "unit": "[X]/[U]"
+        },
+        {
+          "symbol": "u",
+          "meaning": "Constant input forcing",
+          "unit": "input unit [U]"
+        },
+        {
+          "symbol": "t",
+          "meaning": "Continuous time variable",
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "latex": "S_p^y = \\frac{\\Delta y / y_0}{\\Delta p / p_0}",
+      "symbols": [
+        {
+          "symbol": "S_p^y",
+          "meaning": "Normalized local parameter sensitivity",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "y_0, \\Delta y",
+          "meaning": "Baseline output and finite perturbation in output",
+          "unit": "[Y]"
+        },
+        {
+          "symbol": "p_0, \\Delta p",
+          "meaning": "Baseline parameter and finite perturbation in parameter",
+          "unit": "[P]"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026si",
+    "thompson2008nist811",
+    "astrom2021feedback",
+    "oberkampf2010vv",
+    "mitocw1803",
+    "mitocw2003sc"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-generated educational research draft pending independent human scientific review and formal rights clearance.",
+      "Abstract classroom scalar system models only; excludes operational digital twins, safety-critical control loops, autonomous machinery, and unvalidated physical predictions."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

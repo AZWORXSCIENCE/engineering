@@ -1,0 +1,217 @@
+{
+  "concept_id": "engineering.fundamentals.dynamics",
+  "version": "0.1.0",
+  "execution_status": "prototype_verified_12_of_12_in_python_3_11_8_post_export_not_run",
+  "tolerance_policy": "Exact analytical kinematics/kinetics identities; float comparisons use abs_tol=1e-12, rel_tol=1e-12.",
+  "cases": [
+    {
+      "id": "DYN_N01",
+      "category": "normal",
+      "function": "constant_acceleration_1d",
+      "input": {
+        "x0_m": 5.0,
+        "v0_m_s": 2.0,
+        "a_m_s2": 3.0,
+        "t_s": 4.0
+      },
+      "expected": {
+        "x_m": 37.0,
+        "v_m_s": 14.0,
+        "displacement_m": 32.0
+      },
+      "analytical_reference": "dx = 2*4 + 0.5*3*16 = 8+24 = 32 m; x = 5+32 = 37 m; v = 2+3*4 = 14 m/s. Check v^2 - v0^2 = 196-4 = 192 = 2*3*32.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "DYN_B01",
+      "category": "boundary",
+      "function": "constant_acceleration_1d",
+      "input": {
+        "x0_m": -3.0,
+        "v0_m_s": 7.0,
+        "a_m_s2": -2.0,
+        "t_s": 0.0
+      },
+      "expected": {
+        "x_m": -3.0,
+        "v_m_s": 7.0,
+        "displacement_m": 0.0
+      },
+      "analytical_reference": "At t = 0 s, initial conditions hold identically: x(0)=x0=-3 m, v(0)=v0=7 m/s, displacement=0 m.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "DYN_N02",
+      "category": "normal",
+      "function": "constant_acceleration_2d",
+      "input": {
+        "r0_m": [0.0, 10.0],
+        "v0_m_s": [3.0, 4.0],
+        "a_m_s2": [0.0, -2.0],
+        "t_s": 2.0
+      },
+      "expected": {
+        "x_m": 6.0,
+        "y_m": 14.0,
+        "vx_m_s": 3.0,
+        "vy_m_s": 0.0,
+        "speed_m_s": 3.0
+      },
+      "analytical_reference": "x = 0+3*2 = 6 m; y = 10+4*2+0.5*(-2)*4 = 14 m; vx=3 m/s, vy=4-4=0 m/s (apex), speed=3 m/s.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "DYN_N03",
+      "category": "normal",
+      "function": "newton_second_law_acceleration",
+      "input": {
+        "net_force_n": -15.0,
+        "mass_kg": 3.0
+      },
+      "expected": -5.0,
+      "analytical_reference": "a = F_net / m = -15 N / 3 kg = -5 m/s^2 (negative acceleration aligned with negative net force).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "DYN_N04",
+      "category": "normal",
+      "function": "linear_impulse_momentum",
+      "input": {
+        "mass_kg": 2.5,
+        "v_initial_m_s": 4.0,
+        "constant_force_n": 10.0,
+        "dt_s": 1.5
+      },
+      "expected": {
+        "impulse_n_s": 15.0,
+        "p_initial_kg_m_s": 10.0,
+        "p_final_kg_m_s": 25.0,
+        "v_final_m_s": 10.0
+      },
+      "analytical_reference": "J = 10*1.5 = 15 N*s; p1 = 2.5*4 = 10 kg*m/s; p2 = 25 kg*m/s; v2 = 25/2.5 = 10 m/s.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "DYN_I01",
+      "category": "invariant",
+      "function": "mechanical_energy_state",
+      "input": {
+        "mass_kg": 2.0,
+        "speed_m_s": 10.0,
+        "height_m": 0.0,
+        "gravity_m_s2": 10.0
+      },
+      "expected": {
+        "kinetic_energy_j": 100.0,
+        "potential_energy_j": 0.0,
+        "total_mechanical_energy_j": 100.0
+      },
+      "analytical_reference": "At h=0, v=10 m/s with m=2 kg, g=10 m/s^2: K=0.5*2*100=100 J, U=0 J, E=100 J (matches h=5 m, v=0 state).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "DYN_I02",
+      "category": "invariant",
+      "function": "mechanical_energy_state",
+      "input": {
+        "mass_kg": 2.0,
+        "speed_m_s": 0.0,
+        "height_m": 5.0,
+        "gravity_m_s2": 10.0
+      },
+      "expected": {
+        "kinetic_energy_j": 0.0,
+        "potential_energy_j": 100.0,
+        "total_mechanical_energy_j": 100.0
+      },
+      "analytical_reference": "Idealized conservative ascent apex: K=0 J, U=2*10*5=100 J, E=100 J (exact conservation with DYN_I01).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "DYN_S01",
+      "category": "sign_convention",
+      "function": "work_constant_force_2d",
+      "input": {
+        "force_xy_n": [0.0, -20.0],
+        "displacement_xy_m": [5.0, 0.0]
+      },
+      "expected": 0.0,
+      "analytical_reference": "Force perpendicular to displacement does zero mechanical work: F . dr = 0*5 + (-20)*0 = 0 J.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "DYN_S02",
+      "category": "sign_convention",
+      "function": "work_constant_force_2d",
+      "input": {
+        "force_xy_n": [-8.0, 6.0],
+        "displacement_xy_m": [3.0, -2.0]
+      },
+      "expected": -36.0,
+      "analytical_reference": "W = (-8)(3) + (6)(-2) = -24 - 12 = -36 J (negative work removes kinetic energy from particle).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "DYN_N05",
+      "category": "normal",
+      "function": "constant_angular_acceleration",
+      "input": {
+        "theta0_rad": 0.5,
+        "omega0_rad_s": 2.0,
+        "alpha_rad_s2": 4.0,
+        "t_s": 3.0
+      },
+      "expected": {
+        "theta_rad": 24.5,
+        "omega_rad_s": 14.0
+      },
+      "analytical_reference": "theta = 0.5 + 2*3 + 0.5*4*9 = 0.5 + 6 + 18 = 24.5 rad; omega = 2 + 4*3 = 14 rad/s.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "DYN_P01",
+      "category": "precision",
+      "function": "euler_step_1d_motion",
+      "input": {
+        "x0_m": 0.0,
+        "v0_m_s": 0.0,
+        "accel_m_s2": 2.0,
+        "dt_s": 0.5,
+        "steps": 4
+      },
+      "expected": {
+        "t_final_s": 2.0,
+        "x_euler_m": 3.0,
+        "v_euler_m_s": 4.0,
+        "x_exact_m": 4.0,
+        "abs_position_error_m": 1.0
+      },
+      "analytical_reference": "Exact Euler sum: v_k = 0, 1, 2, 3 m/s at step starts => x_euler = 0.5*(0+1+2+3) = 3.0 m; x_exact = 0.5*2*4 = 4.0 m; error = 0.5*a*T*dt = 0.5*2*2*0.5 = 1.0 m.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "DYN_X01",
+      "category": "invalid",
+      "function": "newton_second_law_acceleration",
+      "input": {
+        "net_force_n": 10.0,
+        "mass_kg": 0.0
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Classical particle mass m must be strictly positive (m > 0 kg); division by zero mass is unphysical.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    }
+  ]
+}

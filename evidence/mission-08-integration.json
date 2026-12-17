@@ -1,0 +1,119 @@
+{
+  "mission": "08",
+  "repository": "engineering",
+  "provenance": {
+    "input": "Founder-supplied Gemini research handoff; ChatGPT engineering integration only",
+    "archive": "AZWORXSCIENCE-Engineering-Mission08.zip",
+    "archive_sha256": "b0b1c24114fb2e1ea6cbcf79198946ce4b80c07d17f55e65d037b35140a50b39",
+    "source_rights_review": "pending",
+    "scientific_human_review": "pending"
+  },
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "core_revision": "538f9dc36969837593076d0c4921b22f181a10e8",
+  "schema_version": "1.2.0",
+  "inventory": {
+    "statics": {
+      "id": "engineering.fundamentals.statics",
+      "prerequisites": [
+        "physics.mechanics.newtons-second-law",
+        "math.geometry.vectors-2d"
+      ]
+    },
+    "dynamics": {
+      "id": "engineering.fundamentals.dynamics",
+      "prerequisites": [
+        "physics.mechanics.newtons-second-law",
+        "physics.mechanics.energy-conservation"
+      ]
+    },
+    "stress-strain": {
+      "id": "engineering.fundamentals.stress-strain",
+      "prerequisites": [
+        "engineering.fundamentals.statics",
+        "physics.measurement.si-units"
+      ]
+    },
+    "thermodynamics": {
+      "id": "engineering.fundamentals.thermodynamics",
+      "prerequisites": [
+        "physics.mechanics.energy-conservation",
+        "physics.measurement.si-units"
+      ]
+    },
+    "system-modeling": {
+      "id": "engineering.fundamentals.system-modeling",
+      "prerequisites": [
+        "engineering.fundamentals.dynamics",
+        "math.functions.linear-functions"
+      ]
+    },
+    "optimization": {
+      "id": "engineering.fundamentals.optimization",
+      "prerequisites": [
+        "engineering.fundamentals.system-modeling",
+        "math.calculus.derivative-intro"
+      ]
+    }
+  },
+  "handoff_sha256": {
+    "CONCEPT_DEPENDENCIES.json": "1de7e12f97e165f062e85b7194ea26c6969488f15f148e291f0e798b14a23c0b",
+    "MANIFEST.json": "45c618f30d2d13045cef618f5282aaeb5382343969f78e98bbe3e7844bc1ed00",
+    "REFERENCES.bib": "ada1090037470bb6b04dbe2741b194e0bfb40ecb77662869a8b06017ff01e9f6",
+    "RESEARCH_SUMMARY.md": "9596c4ab8f9e42de3b92c96b12fa15a966ea55547ee9972864a504ea90f05b45",
+    "SOURCE_REGISTRY.json": "29f262582219d08ee402ae17d4edc927b4fbcbb2a3e67777948db5a17b8212cf",
+    "concepts/dynamics/concept.json": "f880ea4d3c04b78c3927d120b6a49fe74a0115cc45a06d4ef656c466faced789",
+    "concepts/dynamics/derivation.md": "f0766020354273f701d5741c7afd537836ceb3431813efd5a8047d998d55588d",
+    "concepts/dynamics/evidence.md": "2b344280e3ade943f1b0e30fcf1cae7f9cf2ff2cf4d25a491aebf9062feedfa4",
+    "concepts/dynamics/examples.py": "adafd0d555389bbe4dc58275dfff10d96089ac9b76f99ec0e46b9feded035daa",
+    "concepts/dynamics/learn.id.md": "1acb0bfbb0d0374ef23e01a9dbca9f6c0c230f207c406035f0a735bc57dc0174",
+    "concepts/dynamics/references.bib": "d77cf325916e9319947bb58abbe810c60e5583990652a5a92c8f4b84639f3987",
+    "concepts/dynamics/test_cases.json": "61ed0cf8731a1014ce9a2ca32be87aef8d7047ce216a46c1e4da67730a5be145",
+    "concepts/dynamics/theory.md": "653ed279c88ec737914ab3299636ddfb8e73376e605adcf66e9109939044bf6c",
+    "concepts/optimization/concept.json": "de9acd189b93f44fe256313f854cbbb366f33b8914c7f4fd51f2e7de384f3dcc",
+    "concepts/optimization/derivation.md": "bba9bce9ffe4835f3be066123c659020ee6ce6fa8c0ed564124ed7a2034e7291",
+    "concepts/optimization/evidence.md": "5c8639a00c3cf41e3578f3baed3a3d349c89469a75d34fb4c775ea24652f214e",
+    "concepts/optimization/examples.py": "58e2dd1dd6e9b183a97573a01880b3ae33852eddc8f1a6b1ddc58fab36208ea3",
+    "concepts/optimization/learn.id.md": "5d387a46f438d9fc544376228ddf66b392ba70e28ccc070ca38d9d748f5b0320",
+    "concepts/optimization/references.bib": "595c6ed221275637e804fbab1322cb7b0ede78643dc0a18f34255f79ca395ba6",
+    "concepts/optimization/test_cases.json": "48f42ed4c15e8512a5e82ed40167c7d58e02e7c69af7abff458aebfdaed44ba1",
+    "concepts/optimization/theory.md": "26d38803cdffa82c29a906b5227fb19e13de9af42a63a92b30acd75afd5a398b",
+    "concepts/statics/concept.json": "0d83dd3bf7c4776196a862b2ceafead9af91681381349e54a724cec24b778ee9",
+    "concepts/statics/derivation.md": "f5c63218da51408bae712303b1d62f175e67b9a004c238514f1d789971369b1e",
+    "concepts/statics/evidence.md": "37ac19008246235199024474db078ed334ce02ba00ca4c3cc14f8f875827ed04",
+    "concepts/statics/examples.py": "ec7f5f0a6ba34f0fb57d32e7430f58bd8bd35649ca9b772c26b348d1c42c8c29",
+    "concepts/statics/learn.id.md": "49a15355e3bcd57ca5f1d93458daf883c85f460fc0e67918e66c2b5312fcee25",
+    "concepts/statics/references.bib": "c56dc145cfd0169cc049bc68d75fc0c7369b25ad26f3b2b510696190d221edaf",
+    "concepts/statics/test_cases.json": "619e5ec1a8bab44a349a66edab846ba80baf9134168406152604b1b2f94efa8d",
+    "concepts/statics/theory.md": "6ef5b1652a8e79fc2f4bc0dec2dac0175aacd54afff5d6b9222ad984967d6a1c",
+    "concepts/stress-strain/concept.json": "4a5586b2343c5c70f366d2792b52c5862c113f5d8d5d822e483810956da67e16",
+    "concepts/stress-strain/derivation.md": "bafed959972eaf3563631eb0b9df4162252239cd71a9ed6b21e3571756caf39d",
+    "concepts/stress-strain/evidence.md": "19559269b5e11602c00dcf5afbb40a23027e884b6d3a8a03f0cc77a88d3b6676",
+    "concepts/stress-strain/examples.py": "3fc46430426be690ca0ceffb235ebce279a3976ffe39b1a49ab58dac278846a2",
+    "concepts/stress-strain/learn.id.md": "f31c88577820ac960622727e675424d6962d2a789d97aa81fc8228c5a69a3b8f",
+    "concepts/stress-strain/references.bib": "739551e7196ff49539b5fcc0df5de48731abc9b410dee76602a6413532951c84",
+    "concepts/stress-strain/test_cases.json": "e4a6362cee71c1175cd35dc4958dc9ed634fd264f0c52933c0e93db872f730b8",
+    "concepts/stress-strain/theory.md": "83bb7bc0127a4c618733448fa591cdcee4ca99a89f26d7e80dee7d13c48fd9b4",
+    "concepts/system-modeling/concept.json": "65f0d4a3d94fed4d6aaf8c9eb02fca6ac1dea982b8d8d4b27bb40003667540c5",
+    "concepts/system-modeling/derivation.md": "fba5c20ece10bac99fda709737186dfd0ebd293c87c97a0a3da34a77afa33a58",
+    "concepts/system-modeling/evidence.md": "8bb9183b07c4a6368723681250f802643b53ebcca300688311c4b19db5dfb440",
+    "concepts/system-modeling/examples.py": "a710f81e5fb656e3546f6a242f50981fabc068d66b97a408f7a36dc160ddca7b",
+    "concepts/system-modeling/learn.id.md": "f5d6edfd10ac61dbf1a733f6248be1cba991e97f6b4ff57b99e84373bf8e3d81",
+    "concepts/system-modeling/references.bib": "cb7f176de11abfd81cbebaa3fd0f6b349f37e49d42a64e8f2eb536525a17a995",
+    "concepts/system-modeling/test_cases.json": "92a24b0939d7a78121d22ce5f9384e4b38f3d0625dc6c3deff8241b2de4d3d33",
+    "concepts/system-modeling/theory.md": "1de86b5e8e801875ea4717752740d8f355224886fc6e221b3e6d23e9177b7899",
+    "concepts/thermodynamics/concept.json": "3fc05160f6b48ff50564265608bcc66f558d2620b1bb2f33adb6ef72f6fecac9",
+    "concepts/thermodynamics/derivation.md": "5a7f124c49c40ea5489c94aa7eec8fa72e6fefda8feaadc677497b42ac52c908",
+    "concepts/thermodynamics/evidence.md": "29b43f770214f18625bbdbaffebfb43a7c3174acbf09c4d49f4d74e1a28155d9",
+    "concepts/thermodynamics/examples.py": "90b21e4a03e9354798930c54db693c7acb401e746f0e3e97b9617ee4565ea95a",
+    "concepts/thermodynamics/learn.id.md": "9dbfd6db7c499877192acebedb50cca0daec702f550ac4ff1fd06f1c15f87c31",
+    "concepts/thermodynamics/references.bib": "ce7e656b20e8c00ee25c921c55740d4fc8234145fd0129df74a108e10ed10fca",
+    "concepts/thermodynamics/test_cases.json": "447b952197675632c3628e01c91cec7676a936d6365960d8c988bc317ec43531",
+    "concepts/thermodynamics/theory.md": "3bd8a652a1546d2ba2bfe5ae7f1cad1d5b0b04e2a6f251dc7f17550ce81cdd6d"
+  },
+  "expected_test_cases": 72,
+  "local_environment": {
+    "python": "3.12.16"
+  },
+  "verified_scope": "ZIP integrity, UTF-8, strict JSON, official Core validator, manifest case execution, bibliography key parity, canonical ID and prerequisite matches. Not validation of external publications or scientific truth. Original Gemini handoff files preserved. CI separately records actual rerun outcomes."
+}

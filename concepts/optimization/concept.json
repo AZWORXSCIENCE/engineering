@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.2.0",
+  "id": "engineering.fundamentals.optimization",
+  "title": "Engineering Optimization",
+  "domain": "engineering",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "engineering.fundamentals.system-modeling",
+    "math.calculus.derivative-intro"
+  ],
+  "learning_objectives": [
+    "Formulate mathematical optimization problems by identifying decision variables, objective functions, constraints, and feasible regions.",
+    "Apply first- and second-derivative optimality conditions and distinguish convex from nonconvex objectives and local from global extrema.",
+    "Compare interior stationary optima against active boundary solutions on closed intervals.",
+    "Contrast analytical solutions, deterministic grid search, and fixed-step gradient descent, including convergence conditions, initialization sensitivity, multi-objective Pareto trade-offs, and mathematical versus practical engineering feasibility."
+  ],
+  "assumptions": [
+    "Objective functions are deterministic, smooth (continuously differentiable) scalar or finite-set classroom test functions.",
+    "Feasible regions are closed, bounded intervals or explicit finite candidate sets ensuring existence of optima.",
+    "First-order stationarity f'(x*) = 0 guarantees a global minimum only for unconstrained convex differentiable objectives; nonconvex problems can have distinct local and global extrema.",
+    "Fixed-step gradient descent requires an appropriately bounded step size and provides no global optimality guarantee on nonconvex landscapes."
+  ],
+  "equations": [
+    {
+      "latex": "\\min_{x \\in \\mathcal{F}} f(x) \\quad \\text{subject to} \\quad g_i(x) \\le 0, \\; h_j(x) = 0",
+      "symbols": [
+        {
+          "symbol": "x",
+          "meaning": "Decision variable (or decision vector)",
+          "unit": "problem-dependent or 1 (dimensionless)"
+        },
+        {
+          "symbol": "\\mathcal{F}",
+          "meaning": "Feasible region satisfying all constraints",
+          "unit": "set"
+        },
+        {
+          "symbol": "f(x)",
+          "meaning": "Scalar objective function to minimize",
+          "unit": "objective unit [F]"
+        },
+        {
+          "symbol": "g_i(x)",
+          "meaning": "Inequality constraint functions",
+          "unit": "constraint-dependent"
+        },
+        {
+          "symbol": "h_j(x)",
+          "meaning": "Equality constraint functions",
+          "unit": "constraint-dependent"
+        }
+      ]
+    },
+    {
+      "latex": "f'(x^*) = 0, \\quad f''(x^*) > 0 \\implies \\text{strict local minimum at } x^*",
+      "symbols": [
+        {
+          "symbol": "x^*",
+          "meaning": "Interior stationary point",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "f'(x^*)",
+          "meaning": "First derivative evaluated at x*",
+          "unit": "[F]/[x]"
+        },
+        {
+          "symbol": "f''(x^*)",
+          "meaning": "Second derivative (curvature) evaluated at x*",
+          "unit": "[F]/[x]^2"
+        }
+      ]
+    },
+    {
+      "latex": "f(\\lambda x_1 + (1 - \\lambda) x_2) \\le \\lambda f(x_1) + (1 - \\lambda) f(x_2), \\quad \\forall \\lambda \\in [0, 1]",
+      "symbols": [
+        {
+          "symbol": "x_1, x_2",
+          "meaning": "Any two points in a convex domain",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\lambda",
+          "meaning": "Convex combination weight",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "f",
+          "meaning": "Convex objective function",
+          "unit": "[F]"
+        }
+      ]
+    },
+    {
+      "latex": "x_{k+1} = x_k - \\alpha f'(x_k)",
+      "symbols": [
+        {
+          "symbol": "x_k, x_{k+1}",
+          "meaning": "Current and updated iterates in 1D gradient descent",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\alpha",
+          "meaning": "Positive step size (learning rate)",
+          "unit": "[x]^2/[F]"
+        },
+        {
+          "symbol": "f'(x_k)",
+          "meaning": "Objective derivative at iterate x_k",
+          "unit": "[F]/[x]"
+        }
+      ]
+    },
+    {
+      "latex": "J(x) = w_1 f_1(x) + (1 - w_1) f_2(x), \\quad w_1 \\in [0, 1]",
+      "symbols": [
+        {
+          "symbol": "J(x)",
+          "meaning": "Scalarized weighted-sum objective",
+          "unit": "normalized objective unit"
+        },
+        {
+          "symbol": "f_1(x), f_2(x)",
+          "meaning": "Competing scalar objective functions",
+          "unit": "normalized objective unit"
+        },
+        {
+          "symbol": "w_1",
+          "meaning": "Convex trade-off weight assigned to objective 1",
+          "unit": "1 (dimensionless)"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "boyd2004convex",
+    "nocedal2006numerical",
+    "martins2022optimization",
+    "oberkampf2010vv",
+    "mitocw15053",
+    "bipm2026si"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-generated educational research draft pending independent human scientific review and formal rights clearance.",
+      "Abstract classroom mathematical optimization only; mathematical optimality of a simplified model does not establish practical engineering feasibility, safety, manufacturability, or deployment suitability."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

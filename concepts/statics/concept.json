@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.2.0",
+  "id": "engineering.fundamentals.statics",
+  "title": "Statics",
+  "domain": "engineering",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "physics.mechanics.newtons-second-law",
+    "math.geometry.vectors-2d"
+  ],
+  "learning_objectives": [
+    "Define engineering statics and distinguish particle and idealized rigid-body models.",
+    "Resolve 2D force vectors into orthogonal Cartesian components and compute resultant magnitude and direction in coherent SI units.",
+    "Construct conceptual free-body diagrams and apply translational and rotational static equilibrium equations with explicit sign conventions.",
+    "Compute scalar moments about arbitrary reference points and apply the principle of transmissibility within its rigid-body scope.",
+    "Evaluate discrete 2D centers of mass and conceptual Coulomb dry-friction static equilibrium thresholds.",
+    "Distinguish mathematical static equilibrium from real-world structural strength, stiffness, stability, and safety adequacy."
+  ],
+  "assumptions": [
+    "Bodies are idealized as point particles or perfectly rigid bodies that undergo zero deformation under applied loads.",
+    "All forces are coplanar vectors evaluated in an inertial (non-accelerating) right-handed Cartesian reference frame.",
+    "The principle of transmissibility applies only to external equilibrium of rigid bodies and does not preserve internal stress distributions.",
+    "Dry friction is idealized using the conceptual Coulomb inequality |f_s| <= mu_s * N, neglecting surface micro-geometry, wear, and lubrication."
+  ],
+  "equations": [
+    {
+      "latex": "F_x = F \\cos\\theta, \\quad F_y = F \\sin\\theta",
+      "symbols": [
+        {
+          "symbol": "F_x",
+          "meaning": "Horizontal Cartesian component of force",
+          "unit": "N"
+        },
+        {
+          "symbol": "F_y",
+          "meaning": "Vertical Cartesian component of force",
+          "unit": "N"
+        },
+        {
+          "symbol": "F",
+          "meaning": "Force magnitude",
+          "unit": "N"
+        },
+        {
+          "symbol": "\\theta",
+          "meaning": "Angle measured counterclockwise from the +x axis",
+          "unit": "rad"
+        }
+      ]
+    },
+    {
+      "latex": "\\sum \\mathbf{F} = \\mathbf{0} \\iff \\sum F_x = 0, \\; \\sum F_y = 0",
+      "symbols": [
+        {
+          "symbol": "\\mathbf{F}",
+          "meaning": "External force vector acting on the system",
+          "unit": "N"
+        },
+        {
+          "symbol": "F_x",
+          "meaning": "x-component of external force",
+          "unit": "N"
+        },
+        {
+          "symbol": "F_y",
+          "meaning": "y-component of external force",
+          "unit": "N"
+        }
+      ]
+    },
+    {
+      "latex": "M_{O,z} = (x - x_O) F_y - (y - y_O) F_x, \\quad \\sum M_{O,z} = 0",
+      "symbols": [
+        {
+          "symbol": "M_{O,z}",
+          "meaning": "Out-of-plane scalar moment about reference point O (CCW positive)",
+          "unit": "N*m"
+        },
+        {
+          "symbol": "x, y",
+          "meaning": "Coordinates of the force point of application",
+          "unit": "m"
+        },
+        {
+          "symbol": "x_O, y_O",
+          "meaning": "Coordinates of reference point O",
+          "unit": "m"
+        },
+        {
+          "symbol": "F_x, F_y",
+          "meaning": "Cartesian components of the force vector",
+          "unit": "N"
+        }
+      ]
+    },
+    {
+      "latex": "x_{\\text{cm}} = \\frac{\\sum m_i x_i}{\\sum m_i}, \\quad y_{\\text{cm}} = \\frac{\\sum m_i y_i}{\\sum m_i}",
+      "symbols": [
+        {
+          "symbol": "x_{\\text{cm}}, y_{\\text{cm}}",
+          "meaning": "Center-of-mass coordinates of a discrete particle system",
+          "unit": "m"
+        },
+        {
+          "symbol": "m_i",
+          "meaning": "Mass of particle i",
+          "unit": "kg"
+        },
+        {
+          "symbol": "x_i, y_i",
+          "meaning": "Cartesian coordinates of particle i",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "|f_s| \\le f_{s,\\max} = \\mu_s N",
+      "symbols": [
+        {
+          "symbol": "f_s",
+          "meaning": "Static friction force magnitude opposing impending tangential motion",
+          "unit": "N"
+        },
+        {
+          "symbol": "f_{s,\\max}",
+          "meaning": "Maximum static friction threshold",
+          "unit": "N"
+        },
+        {
+          "symbol": "\\mu_s",
+          "meaning": "Coefficient of static friction",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "N",
+          "meaning": "Normal contact force magnitude",
+          "unit": "N"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026si",
+    "newell2019nist330",
+    "thompson2008nist811",
+    "hibbeler2016statics",
+    "beer2018vector",
+    "mitocw2001",
+    "openstax2016vol1"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-generated educational research draft pending independent human scientific review and formal rights clearance.",
+      "Restricted to idealized 2D classroom statics models; excludes deformable-body stress analysis, buckling, dynamic loading, and real structural design or certification."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}
